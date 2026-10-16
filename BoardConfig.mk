@@ -24,6 +24,9 @@ BOARD_VENDOR_KERNEL_MODULES_LOAD += \
 # OTA
 TARGET_OTA_ASSERT_DEVICE := fuxi
 
+# Init property overrides
+$(call soong_config_set,libinit,vendor_init_lib,//device/xiaomi/fuxi/init:libinit_fuxi)
+
 # Properties
 TARGET_SYSTEM_PROP += $(DEVICE_PATH)/system.prop
 TARGET_ODM_PROP += $(DEVICE_PATH)/odm.prop
