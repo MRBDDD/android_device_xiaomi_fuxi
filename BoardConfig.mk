@@ -36,3 +36,5 @@ TARGET_VENDOR_PROP += $(DEVICE_PATH)/vendor.prop
 BOARD_VENDOR_SEPOLICY_DIRS += $(DEVICE_PATH)/sepolicy/vendor
 
 include vendor/xiaomi/fuxi/BoardConfigVendor.mk
+
+-include vendor/xiaomi/camera/BoardConfig.mk
