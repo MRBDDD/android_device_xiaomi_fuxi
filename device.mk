@@ -4,6 +4,10 @@
 # SPDX-License-Identifier: Apache-2.0
 #
 
+# fuxi 的 SN110T 上报 eSE1 为 0xC0，同一目标路径优先使用首条复制规则。
+PRODUCT_COPY_FILES += \
+    $(LOCAL_PATH)/config/libnfc-nxp.conf:$(TARGET_COPY_OUT_ODM)/etc/libnfc-nxp.conf
+
 # Inherit from sm8550-common
 TARGET_HAS_UDFPS := true
 $(call inherit-product, device/xiaomi/sm8550-common/common.mk)
@@ -48,3 +52,5 @@ PRODUCT_PACKAGES += \
 # Soong namespaces
 PRODUCT_SOONG_NAMESPACES += \
     $(LOCAL_PATH)
+
+$(call inherit-product-if-exists, vendor/xiaomi/mi-transit/mi-transit.mk)
